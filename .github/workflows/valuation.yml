@@ -39,7 +39,7 @@ jobs:
       - name: Instalar fuente Share Tech Mono
         run: |
           mkdir -p ~/.fonts
-          curl -fsSL -o ~/.fonts/ShareTechMono-Regular.ttf \
+          curl -fsSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 60 -o ~/.fonts/ShareTechMono-Regular.ttf \
             https://github.com/google/fonts/raw/main/ofl/sharetechmono/ShareTechMono-Regular.ttf
           fc-cache -f
 
